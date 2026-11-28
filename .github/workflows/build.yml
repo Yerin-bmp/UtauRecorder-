@@ -1,38 +1,20 @@
-name: Build UTAU Recorder APK
-
-on:
-  workflow_dispatch:
-
+name: Build APK
+on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-
-      - name: Unpack project zip
-        run: |
-          unzip -q UTAURecorder.zip
-          if [ -d "UTAURecorder" ]; then
-            mv UTAURecorder/* .
-          fi
-
-      - name: Setup Gradle 8.2
-        uses: gradle/actions/setup-gradle@v3
+      - run: unzip -q UTAURecorder.zip && mv UTAURecorder/* . || true
+      - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.2'
-
-      - name: Build Debug APK
-        run: gradle assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
         with:
           name: UTAURecorder-APK
           path: app/build/outputs/apk/debug/app-debug.apk
