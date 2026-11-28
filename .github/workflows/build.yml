@@ -9,12 +9,19 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - run: unzip -q UTAURecorder.zip && mv UTAURecorder/* . || true
+      - run: unzip -q UTAURecorder.zip
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.2'
-      - run: gradle assembleDebug
+      - name: Find project and build
+        run: |
+          PROJECT_DIR=$(dirname $(find . -name "settings.gradle" | head -n 1))
+          echo "Found project in: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/output/"
       - uses: actions/upload-artifact@v4
         with:
           name: UTAURecorder-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: output/app-debug.apk
