@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.example.utaurecorder'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.utaurecorder"
+        minSdk 21
+        targetSdk 34
+        versionCode 2
+        versionName "2.0"
+    }
+    buildTypes {
+        debug { }
+        release {
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+}
