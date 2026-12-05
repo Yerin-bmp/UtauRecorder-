@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Настройки character.txt"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:paddingBottom="12dp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Имя войсбанка (name):" />
+        <EditText android:id="@+id/editName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="My UTAU" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Автор (author):" android:paddingTop="8dp" />
+        <EditText android:id="@+id/editAuthor" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Ваше имя" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Сайт / соцсети (web):" android:paddingTop="8dp" />
+        <EditText android:id="@+id/editWeb" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="https://..." />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Иконка (image):" android:paddingTop="8dp" />
+        <EditText android:id="@+id/editImage" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="icon.bmp" />
+
+        <Button
+            android:id="@+id/btnSaveCharacter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Сохранить character.txt" />
+    </LinearLayout>
+</ScrollView>
