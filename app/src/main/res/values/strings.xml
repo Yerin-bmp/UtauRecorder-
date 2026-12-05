@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">UTAU Recorder</string>
+    <string name="record">● REC</string>
+    <string name="stop">■ STOP</string>
+    <string name="export_oto">Экспорт oto.ini</string>
+    <string name="character">Персонаж</string>
+</resources>
